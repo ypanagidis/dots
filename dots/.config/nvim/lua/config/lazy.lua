@@ -27,6 +27,37 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
 	spec = {
 		{
+			"scottmckendry/cyberdream.nvim",
+			priority = 1001,
+			lazy = false,
+			config = function()
+				require("cyberdream").setup({
+					variant = "default",
+					transparent = false,
+					italic_comments = false,
+					hide_fillchars = false,
+					borderless_pickers = true,
+					terminal_colors = true,
+					-- OLED: true-black background so unlit pixels stay off.
+					-- Floats and the cursor line sit just above black so
+					-- they still read as separate surfaces.
+					colors = {
+						bg = "#000000",
+						bg_alt = "#0f1112",
+						bg_highlight = "#2a2e33",
+					},
+					-- Stock cyberdream gives these the same grey as Visual;
+					-- dim them so a selection stays visible on the cursor line.
+					highlights = {
+						CursorLine = { bg = "#121416" },
+						CursorColumn = { bg = "#121416" },
+						ColorColumn = { bg = "#121416" },
+					},
+				})
+				vim.cmd("colorscheme cyberdream")
+			end,
+		},
+		{
 			"nvim-lualine/lualine.nvim",
 			priority = 1000,
 			lazy = false,
@@ -248,7 +279,7 @@ require("lazy").setup({
 		},
 	},
 	install = {
-		colorscheme = { "t3-kanagawa", "default" },
+		colorscheme = { "cyberdream", "default" },
 	},
 	checker = {
 		enabled = true,

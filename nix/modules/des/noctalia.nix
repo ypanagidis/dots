@@ -110,9 +110,64 @@
       }
     }
   '';
+
+  # Cyberdream on true black for the OLED, shared with the terminals
+  # (dots/.config/ghostty/themes/cyberdream-oled) and nvim. The bar and
+  # panels sit on #000000 so unlit pixels stay off; cards use cyberdream's
+  # original #16181a background so they still read as surfaces.
+  xdg.configFile."noctalia/palettes/Cyberdream-OLED.json".text = ''
+    {
+      "dark": {
+        "mPrimary": "#5ea1ff",
+        "mOnPrimary": "#000000",
+        "mSecondary": "#5ef1ff",
+        "mOnSecondary": "#000000",
+        "mTertiary": "#bd5eff",
+        "mOnTertiary": "#000000",
+        "mError": "#ff6e5e",
+        "mOnError": "#000000",
+        "mSurface": "#000000",
+        "mOnSurface": "#ffffff",
+        "mSurfaceVariant": "#16181a",
+        "mOnSurfaceVariant": "#7b8496",
+        "mOutline": "#2a2e33",
+        "mShadow": "#000000",
+        "mHover": "#3c4048",
+        "mOnHover": "#ffffff",
+        "terminal": {
+          "normal": {
+            "black": "#000000",
+            "red": "#ff6e5e",
+            "green": "#5eff6c",
+            "yellow": "#f1ff5e",
+            "blue": "#5ea1ff",
+            "magenta": "#bd5eff",
+            "cyan": "#5ef1ff",
+            "white": "#ffffff"
+          },
+          "bright": {
+            "black": "#3c4048",
+            "red": "#ff6e5e",
+            "green": "#5eff6c",
+            "yellow": "#f1ff5e",
+            "blue": "#5ea1ff",
+            "magenta": "#bd5eff",
+            "cyan": "#5ef1ff",
+            "white": "#ffffff"
+          },
+          "foreground": "#ffffff",
+          "background": "#000000",
+          "selectionFg": "#ffffff",
+          "selectionBg": "#2a2e33",
+          "cursorText": "#000000",
+          "cursor": "#ffffff"
+        }
+      }
+    }
+  '';
   xdg.configFile."noctalia/40-theme.toml".text = ''
     [theme]
     source = "custom"
-    custom_palette = "T3-Kanagawa"
+    custom_palette = "Cyberdream-OLED"
   '';
 }
