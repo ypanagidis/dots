@@ -7,7 +7,7 @@
 --   2 helium   Helium
 --   3 discord  Discord
 -- DP-1, the ASUS:
---   4 comms    Slack | Telegram, half the screen each
+--   4 comms    Telegram | Slack, half the screen each
 --   5 spotify  Spotify
 --   6 extra    spare full screen, e.g. a popped-out Discord stream
 -- Apps without a home open on the focused workspace.
@@ -27,9 +27,9 @@ full("1", "DP-2", "t3", true)
 full("2", "DP-2", "helium", false)
 full("3", "DP-2", "discord", false)
 
--- Equal columns, with Slack always on the left and Telegram on the right
+-- Equal columns, with Telegram always on the left and Slack on the right
 -- whatever order they launched in. Anything else lands after them.
-local column_order = { slack = 1, ["org.telegram.desktop"] = 2, telegramdesktop = 2 }
+local column_order = { ["org.telegram.desktop"] = 1, telegramdesktop = 1, slack = 2 }
 local function rank(target)
     local class = target.window and target.window.class:lower() or ""
     return column_order[class] or math.huge

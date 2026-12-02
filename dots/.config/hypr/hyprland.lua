@@ -2,8 +2,8 @@
 -- /run/current-system/sw/share/hypr/stubs (see .luarc.json).
 --
 -- Model: one workspace per app. DP-2 (4K OLED, right, the main screen) has
--- T3, Helium and Discord, each full screen; DP-1 (ASUS, left) has Slack and
--- Telegram side by side, then Spotify and a spare. See workspaces.lua.
+-- T3, Helium and Discord, each full screen; DP-1 (ASUS, left) has Telegram
+-- and Slack side by side, then Spotify and a spare. See workspaces.lua.
 -- Noctalia provides the bar, launcher, notifications, lock, idle, polkit
 -- agent, and screenshots.
 
