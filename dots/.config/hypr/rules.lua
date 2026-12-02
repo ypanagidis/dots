@@ -2,20 +2,22 @@
 -- App ids are the ones niri reported (cfg/rules.kdl); (?i) covers the
 -- X11-vs-Wayland casing differences (Slack vs slack, Spotify vs spotify).
 
--- Slack, Telegram and Spotify open on the tiled portrait screen without
--- stealing focus.
-hl.window_rule({
-    name = "comms",
-    match = { class = [[(?i)^(slack|org\.telegram\.desktop|telegramdesktop|spotify)$]] },
-    workspace = "7 silent",
-})
-
--- Discord and Grok Bot share the 1080p screen, side by side.
-hl.window_rule({
-    name = "ambient",
-    match = { class = [[(?i)^(discord|grok-bot)$]] },
-    workspace = "8 silent",
-})
+-- Each app opens on its home workspace (workspaces.lua) without stealing
+-- focus; its Hyper+<letter> shortcut (binds.lua) takes you there.
+local homes = {
+    { "t3", [[(?i)^com\.t3tools\.t3code$]], "1" },
+    { "helium", [[(?i)^helium$]], "2" },
+    { "discord", [[(?i)^discord$]], "3" },
+    { "comms", [[(?i)^(slack|org\.telegram\.desktop|telegramdesktop)$]], "4" },
+    { "spotify", [[(?i)^spotify$]], "5" },
+}
+for _, home in ipairs(homes) do
+    hl.window_rule({
+        name = "home-" .. home[1],
+        match = { class = home[2] },
+        workspace = home[3] .. " silent",
+    })
+end
 
 -- Apps toggling their own maximize state would fight monocle; only the
 -- layout decides window size.
@@ -26,12 +28,12 @@ hl.window_rule({
 })
 
 -- ArgyllCMS test-patch window (dispcal/dispread/dispwin, classless X11
--- "TestWin"). `-d1` only picks DP-1's coordinates; Hyprland still opens new
--- X11 windows on the focused monitor, so pin it to the screen being measured.
+-- "TestWin"). Argyll's `-d N` only picks coordinates; Hyprland opens new X11
+-- windows on the focused monitor, so focus the screen being measured before
+-- starting (~/.local/share/icc/xg27jcg-study/measure.sh does).
 hl.window_rule({
     name = "argyll-testwin",
     match = { class = "^$", title = "^TestWin$", xwayland = true },
-    monitor = "DP-1",
     center = true,
     no_initial_focus = true,
 })
@@ -66,19 +68,23 @@ hl.window_rule({
 
 -- Wispr still moves it back to the bottom centre of the screen under the
 -- pointer now and then, without any event Hyprland reports, so check every
--- second. The monitors span 0..3460 x 0..2520 in layout coordinates.
+-- second. The monitors span 0..4480 x 0..1440 in layout coordinates.
+-- Skipped under the Home Manager activation check: Hyprland 0.57's
+-- --verify-config has no event loop and segfaults tearing down timers.
 local WISPR_PARK_X = 5000
-hl.timer(function()
-    for _, w in ipairs(hl.get_windows()) do
-        if w.class == "wispr-flow" and w.title == "Status" and w.at.x < WISPR_PARK_X then
-            hl.dispatch(hl.dsp.window.move({
-                window = "address:" .. w.address,
-                x = WISPR_PARK_X,
-                y = 0,
-            }))
+if os.getenv("HYPR_VERIFY_CONFIG") == nil then
+    hl.timer(function()
+        for _, w in ipairs(hl.get_windows()) do
+            if w.class == "wispr-flow" and w.title == "Status" and w.at.x < WISPR_PARK_X then
+                hl.dispatch(hl.dsp.window.move({
+                    window = "address:" .. w.address,
+                    x = WISPR_PARK_X,
+                    y = 0,
+                }))
+            end
         end
-    end
-end, { timeout = 1000, type = "repeat" })
+    end, { timeout = 1000, type = "repeat" })
+end
 
 -- Noctalia, per its Hyprland guide: the settings window floats, and its
 -- surfaces get blur but no Hyprland animations (it animates itself).
@@ -87,6 +93,16 @@ hl.window_rule({
     match = { class = [[^dev\.noctalia\.Noctalia$]] },
     float = true,
     size = { 1080, 920 },
+})
+
+-- WorkVPN Bridge control panel floats, centered. Helium ignores --class on
+-- Wayland; the app-id comes from the --app URL (http://127.0.0.1:8787/panel).
+hl.window_rule({
+    name = "workvpn-bridge-panel",
+    match = { class = [[^chrome-127\.0\.0\.1__panel-Default$]] },
+    float = true,
+    size = { 600, 880 },
+    center = true,
 })
 
 hl.layer_rule({

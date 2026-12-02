@@ -37,7 +37,7 @@ in
   # mode; activation at boot has no runtime dir, so give it a throwaway one.
   home.activation.validateHyprlandConfig = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     hypr_runtime="$(mktemp -d)"
-    if ! XDG_RUNTIME_DIR="$hypr_runtime" ${hyprland}/bin/Hyprland --verify-config \
+    if ! HYPR_VERIFY_CONFIG=1 XDG_RUNTIME_DIR="$hypr_runtime" ${hyprland}/bin/Hyprland --verify-config \
       --config ${config.xdg.configHome}/hypr/hyprland.lua >"$hypr_runtime/verify.log" 2>&1; then
       sed -n '/Config parsing result/,$p' "$hypr_runtime/verify.log" >&2
       rm -rf "$hypr_runtime"

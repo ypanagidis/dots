@@ -23,8 +23,11 @@
     center = []
     end = ["media", "ram", "vram", "tray", "notifications", "clipboard", "clock", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
 
-    [bar.default.monitor.dell_27]
-    match = "DP-2"
+    # The Alienware OLED (DP-2) is the main screen and keeps the auto-hiding
+    # default, so nothing static sits on it. The ASUS (DP-1) shows the bar
+    # all the time and keeps windows clear of it.
+    [bar.default.monitor.asus_27]
+    match = "DP-1"
     smart_auto_hide = false
     reserve_space = true
 

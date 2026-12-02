@@ -1,10 +1,9 @@
 -- Hyprland entry point. Lua-only since 0.57; the stubs for LuaLS live in
 -- /run/current-system/sw/share/hypr/stubs (see .luarc.json).
 --
--- Model: DP-1 runs monocle, so every window fills the screen and shortcuts
--- switch between them. HDMI-A-1 (portrait) tiles Slack, Telegram and
--- Spotify in rows; DP-2 (1080p) tiles Discord (65%) and Grok Bot side by
--- side.
+-- Model: one workspace per app. DP-2 (4K OLED, right, the main screen) has
+-- T3, Helium and Discord, each full screen; DP-1 (ASUS, left) has Slack and
+-- Telegram side by side, then Spotify. See workspaces.lua.
 -- Noctalia provides the bar, launcher, notifications, lock, idle, polkit
 -- agent, and screenshots.
 

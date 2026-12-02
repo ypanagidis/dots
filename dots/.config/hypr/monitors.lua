@@ -1,12 +1,11 @@
--- Same arrangement as niri's cfg/display.kdl. Positions are logical pixels:
--- DP-1 is 2560x1440 after scale 2, DP-2 sits centred above it, and the
--- portrait HDMI-A-1 is 900x2150 after rotation and scale 1.6, to the right,
--- bottom-aligned with DP-1.
--- Transform 2 = 180°, 3 = 270°.
+-- Two 27" screens side by side: the 5K ASUS (DP-1) on the left, the 4K
+-- Alienware AW2725Q QD-OLED (DP-2) on the right. Positions are logical
+-- pixels: DP-1 is 2560x1440 after scale 2 and DP-2 is 2560x1440 after scale
+-- 1.5, so DP-2 starts at x 2560 with the tops aligned.
 hl.monitor({
     output = "DP-1",
     mode = "5120x2880@180.003",
-    position = "0x1080",
+    position = "0x0",
     scale = 2,
     -- Calibrated in the monitor, not in Hyprland (SpyderExpress + ArgyllCMS
     -- 3.5.0, 2026-11-13; data in ~/.local/share/icc/xg27jcg-study/runs).
@@ -35,20 +34,13 @@ hl.monitor({
 
 hl.monitor({
     output = "DP-2",
-    mode = "1920x1080@60",
-    position = "320x0",
-    scale = 1,
-    transform = 2,
-})
-
-hl.monitor({
-    output = "HDMI-A-1",
-    mode = "3440x1440@59.973",
-    position = "2560x370",
-    -- Hyprland only accepts scales that give a whole-pixel logical size, and
-    -- 3440/1.5 isn't one; it silently rounds 1.5 up to 1.6 anyway.
-    scale = 1.6,
-    transform = 3,
+    mode = "3840x2160@239.99",
+    position = "2560x0",
+    scale = 1.5,
+    bitdepth = 10,
+    -- Fullscreen only: OLED gamma shifts with refresh rate, so always-on VRR
+    -- flickers on the desktop as the frame rate swings.
+    vrr = 2,
 })
 
 -- Anything else that gets plugged in.
