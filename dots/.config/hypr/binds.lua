@@ -140,7 +140,7 @@ end
 -- Super+Shift+J/K: take the focused window there too.
 local screen_workspaces = {
     ["DP-2"] = { 1, 2, 3 },
-    ["DP-1"] = { 4, 5 },
+    ["DP-1"] = { 4, 5, 6 },
 }
 local function neighbour_workspace(step)
     local monitor = hl.get_active_monitor()
@@ -178,10 +178,10 @@ hl.bind(hyper .. " + K", step_workspace(-1))
 hl.bind(mod .. " + SHIFT + J", carry_window(1))
 hl.bind(mod .. " + SHIFT + K", carry_window(-1))
 
--- Workspaces: Hyper+1..3 go to DP-2's t3, helium and discord, Hyper+4..5
--- to DP-1's comms and spotify (workspaces.lua). Super+Ctrl+N sends the
--- focused window there without following it.
-for i = 1, 5 do
+-- Workspaces: Hyper+1..3 go to DP-2's t3, helium and discord, Hyper+4..6
+-- to DP-1's comms, spotify and extra (workspaces.lua). Super+Ctrl+N sends
+-- the focused window there without following it.
+for i = 1, 6 do
     local key = tostring(i)
     hl.bind(hyper .. " + " .. key, hl.dsp.focus({ workspace = tostring(i) }))
     hl.bind(mod .. " + CTRL + " .. key, hl.dsp.window.move({ workspace = tostring(i), follow = false }))

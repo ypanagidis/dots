@@ -9,6 +9,7 @@
 -- DP-1, the ASUS:
 --   4 comms    Slack | Telegram, half the screen each
 --   5 spotify  Spotify
+--   6 extra    spare full screen, e.g. a popped-out Discord stream
 -- Apps without a home open on the focused workspace.
 
 local function full(id, monitor, name, default)
@@ -63,3 +64,4 @@ hl.workspace_rule({
 })
 
 full("5", "DP-1", "spotify", false)
+full("6", "DP-1", "extra", false)

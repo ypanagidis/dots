@@ -19,6 +19,15 @@ for _, home in ipairs(homes) do
     })
 end
 
+-- Discord's pop-outs (a stream or call popped out of the main window) share
+-- its class. They go to the ASUS's spare workspace instead, and show
+-- straight away. Later rules win, so this overrides home-discord.
+hl.window_rule({
+    name = "discord-popout",
+    match = { class = [[(?i)^discord$]], title = [[^Discord Popout$]] },
+    workspace = "6",
+})
+
 -- Apps toggling their own maximize state would fight monocle; only the
 -- layout decides window size.
 hl.window_rule({
