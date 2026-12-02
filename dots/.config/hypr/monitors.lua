@@ -37,6 +37,14 @@ hl.monitor({
     mode = "3840x2160@239.99",
     position = "2560x0",
     scale = 1.5,
+    -- Calibrated in the monitor, like DP-1 (2026-12-02, Spyder General + a
+    -- CCMX fitted to Dell's factory sRGB mode; docs/display-calibration.md).
+    -- Dell OSD: Preset Standard, Brightness 91, Contrast 75, everything else
+    -- factory. Measured: 247 cd/m2, 6531K tint ~0, gamma 2.19 flat, greys
+    -- within 0.8 dL*, native gamut (99% P3), so sRGB shows vivid as on DP-1.
+    -- Creator sRGB is accurate sRGB but its gamma "2.2" measures 2.35 and
+    -- "2.0" turns white green, and it tops out at 229 cd/m2.
+    -- Pass-through: cm defaults to srgb.
     bitdepth = 10,
     -- Fullscreen only: OLED gamma shifts with refresh rate, so always-on VRR
     -- flickers on the desktop as the frame rate swings.

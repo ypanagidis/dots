@@ -15,6 +15,13 @@ let
     env = (old.env or { }) // {
       NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=incompatible-pointer-types";
     };
+    # The Spyder 2024 has 7 display types, but the driver sizes its
+    # calibration table for the X2's 5. OLED (index 5) and Mini-LED (6) write
+    # past its end, so `-y o` / `-y m` fail. Size it for the 2024.
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace spectro/spydX2.h \
+        --replace-fail "SpX2calinfo cinfo[SPYDX2_NOCALIBS];" "SpX2calinfo cinfo[SPYD2024_NOCALIBS];"
+    '';
   });
 in
 {
